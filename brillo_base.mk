@@ -308,6 +308,12 @@ BOARD_SEPOLICY_DIRS := $(BOARD_SEPOLICY_DIRS) device/generic/brillo/sepolicy
 BRILLO := 1
 COMMON_GLOBAL_CFLAGS += -D__BRILLO__
 
+# Java is not used or required for Brillo.
+JAVA_NOT_REQUIRED := true
+
+# Brillo does not use the Android recovery image.
+TARGET_NO_RECOVERY := true
+
 # Generate Breakpad symbols.
 BREAKPAD_GENERATE_SYMBOLS := true
 

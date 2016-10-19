@@ -35,6 +35,7 @@ LOCAL_SHARED_LIBRARIES := \
   libstagefright_foundation \
   libutils
 LOCAL_STATIC_LIBRARIES := libsndfile
+LOCAL_32_BIT_ONLY := true
 LOCAL_C_INCLUDES := \
   $(TOP)/device/generic/brillo/pts/audio/common \
   $(TOP)/system/media/audio_utils/include
@@ -56,6 +57,7 @@ LOCAL_SHARED_LIBRARIES := \
   liblog \
   libutils
 LOCAL_STATIC_LIBRARIES := libsndfile
+LOCAL_32_BIT_ONLY := true
 LOCAL_C_INCLUDES := \
   $(TOP)/system/media/audio_utils/include
 include $(BUILD_EXECUTABLE)

@@ -190,7 +190,8 @@ int main(int argc, char* argv[]) {
   audio_io_handle_t handle = 0x999;
   audio_devices_t output_device =
       static_cast<audio_devices_t>(desired_output_device);
-  audio_output_flags_t flags = AUDIO_OUTPUT_FLAG_NONE;
+  audio_output_flags_t flags = static_cast<audio_output_flags_t>
+        (AUDIO_OUTPUT_FLAG_DIRECT | AUDIO_OUTPUT_FLAG_DIRECT_PCM);
   audio_config_t config;
   SF_INFO file_info;
   SNDFILE* in_file = nullptr;
@@ -209,6 +210,12 @@ int main(int argc, char* argv[]) {
     config.format = kAudioPlaybackFormat;
     config.sample_rate = desired_sample_rate;
   }
+  config.offload_info.sample_rate = config.sample_rate;
+  config.offload_info.format = config.format;
+  config.offload_info.channel_mask = config.channel_mask;
+  config.offload_info.version = AUDIO_OFFLOAD_INFO_VERSION_CURRENT;
+  config.offload_info.size = sizeof(audio_offload_info_t);
+
   LOG(INFO) << "Now playing to " << output_device << " at sample rate "
             << config.sample_rate;
   const char* stream_name = "output_stream";

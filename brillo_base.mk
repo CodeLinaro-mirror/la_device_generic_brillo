@@ -102,6 +102,8 @@ PRODUCT_PACKAGES := \
   update_engine_client \
   weaved \
   webservd \
+  libscrypt_static \
+  vold \
 
 # Android build adds libstdc++ dependencies to some modules. Normally Android
 # devices inherit embedded.mk which brings in libstdc++, but we don't, so we

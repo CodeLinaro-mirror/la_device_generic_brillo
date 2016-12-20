@@ -157,7 +157,7 @@ define build_kernel
 		$(1)
 endef
 
-$(KERNEL_BIN): $(KERNEL_CONFIG) | $(KERNEL_OUT)
+$(KERNEL_BIN): $(KERNEL_CONFIG) $(KERNEL_OUT)
 	$(hide) echo "Building $(KERNEL_ARCH) $(KERNEL_VERSION) kernel ..."
 	$(hide) rm -rf $(KERNEL_OUT)/arch/$(KERNEL_ARCH)/boot/dts
 	$(hide) rm -rf $(PRODUCT_OUT)/kernel.dtb $(PRODUCT_OUT)/kernel-and-dtb
